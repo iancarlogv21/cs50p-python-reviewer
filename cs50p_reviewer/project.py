@@ -1,227 +1,237 @@
-import json
-import sys
 import csv
+import json
 import os
 import random
-import time
+import sys
 from datetime import datetime
-from rich.console import Console
+from pathlib import Path
+
+from rich import box
+from rich.console import Console, Group
 from rich.panel import Panel
-from rich.table import Table
 from rich.prompt import Prompt
+from rich.syntax import Syntax
+from rich.table import Table
+from rich.text import Text
 
 console = Console()
-HISTORY_FILE = "score_history.csv"
 
-MODULE_NAMES = {
-    "0": "Week 0: Functions, Variables",
-    "1": "Week 1: Conditionals",
-    "2": "Week 2: Loops",
-    "3": "Week 3: Exceptions",
-    "4": "Week 4: Libraries",
-    "5": "Week 5: Unit Tests",
-    "6": "Week 6: File I/O",
-    "7": "Week 7: Regular Expressions",
-    "8": "Week 8: Object-Oriented Programming"
-}
+QUESTIONS_FILE = Path(__file__).with_name("questions.json")
+LETTERS = "ABCD"
+PASSING = 70.0
+MIXED_SIZE = 15
+HISTORY_HEADER = ["Timestamp", "User", "Module", "Score", "Total", "Percentage", "Verdict"]
+
 
 def main():
-    console.clear()
-    console.print(Panel("WELCOME TO THE CS50P PYTHON REVIEWER", style="bold cyan"))
-    user_name = Prompt.ask("Enter your name").strip().title()
+    try:
+        menu()
+    except (KeyboardInterrupt, EOFError):
+        console.print("\n[cyan]Bye![/cyan]")
 
-    menu_options = {
-        "1": "Start Module Review",
-        "2": "View Past Review History",
-        "3": "Exit Program"
-    }
+
+def menu():
+    console.clear()
+    console.print(
+        Panel(
+            Text.assemble(
+                ("Python Reviewer\n", "bold"),
+                ("Practice Python one topic at a time, right in your terminal.", "dim"),
+            ),
+            box=box.ROUNDED,
+            padding=(1, 3),
+            border_style="cyan",
+        )
+    )
+    name = Prompt.ask("Your name").strip().title() or "Guest"
+    topics = load_topics()
 
     while True:
         console.clear()
-        table = Table(title=f"CS50P PYTHON REVIEWER (User: {user_name})", style="cyan")
-        table.add_column("Option", justify="center", style="magenta", no_wrap=True)
-        table.add_column("Action", style="green")
-
-        for key, title in menu_options.items():
-            table.add_row(f"[{key}]", title)
-
-        console.print(table)
-        choice = Prompt.ask("Select an option", choices=["1", "2", "3"])
+        options = Table(box=None, show_header=False, padding=(0, 2))
+        options.add_column(style="bold cyan", justify="right")
+        options.add_column()
+        options.add_row("1", "Practice a topic")
+        options.add_row("2", f"Mixed quiz ({MIXED_SIZE} random questions)")
+        options.add_row("3", "Your scores")
+        options.add_row("4", "Quit")
+        console.print(Panel(options, title=f"Hi, {name}", title_align="left", border_style="cyan", box=box.ROUNDED))
+        choice = Prompt.ask("Pick one", choices=["1", "2", "3", "4"], show_choices=False)
 
         if choice == "1":
-            run_quiz_session(user_name)
+            topic = pick_topic(topics)
+            if topic:
+                run_quiz(name, topic["name"], list(topic["questions"]))
         elif choice == "2":
-            view_score_history(user_name)
+            run_quiz(name, "Mixed quiz", mixed_questions(topics, MIXED_SIZE))
         elif choice == "3":
-            console.print("[bold yellow]Exiting reviewer. Good luck with CS50P![/bold yellow]")
+            show_history(name)
+        else:
+            console.print("[bold cyan]Keep practicing. See you next time![/bold cyan]")
             sys.exit(0)
 
-def run_quiz_session(user_name):
+
+def pick_topic(topics):
     console.clear()
+    table = Table(title="Topics", box=box.SIMPLE_HEAD, title_justify="left")
+    table.add_column("#", style="bold cyan", justify="right")
+    table.add_column("Topic")
+    table.add_column("Questions", justify="right", style="dim")
+    for i, topic in enumerate(topics, start=1):
+        table.add_row(str(i), topic["name"], str(len(topic["questions"])))
+    table.add_row("0", "[dim]Back[/dim]", "")
+    console.print(table)
+    choice = Prompt.ask("Topic number", choices=[str(i) for i in range(len(topics) + 1)], show_choices=False)
+    return None if choice == "0" else topics[int(choice) - 1]
 
-    mod_table = Table(title="SELECT A REVIEW MODULE", style="blue")
-    mod_table.add_column("Module", justify="center", style="magenta", no_wrap=True)
-    mod_table.add_column("Topic Name", style="green")
 
-    for key, name in MODULE_NAMES.items():
-        mod_table.add_row(f"[{key}]", name)
-    mod_table.add_row("[9]", "[yellow]Back to Main Menu[/yellow]")
-
-    console.print(mod_table)
-
-    module_choice = Prompt.ask("Select a module number", choices=[str(i) for i in range(10)])
-
-    if module_choice == "9":
-        return
-
-    try:
-        questions = load_module_data("questions.json", module_choice)
-    except FileNotFoundError:
-        console.print("[bold red]Error: questions.json file was not found.[/bold red]")
-        time.sleep(2)
-        return
-    except KeyError:
-        console.print("[bold red]Error: Invalid module selection.[/bold red]")
-        time.sleep(2)
-        return
-
+def run_quiz(name, title, questions):
     random.shuffle(questions)
-
-    score = 0
     total = len(questions)
-    missed_questions = []
+    score = 0
+    missed = []
+    console.clear()
+    console.print(Panel(f"{title}: {total} questions", border_style="cyan", box=box.ROUNDED))
 
-    console.print(Panel(f"Reviewing: {MODULE_NAMES[module_choice]} ({total} Questions)", style="bold blue"))
-    time.sleep(1)
-
-    for idx, q in enumerate(questions, start=1):
-        console.print(f"\n[bold yellow]Question {idx}/{total}:[/bold yellow] {q['question']}")
-
-        if q["type"] == "multiple_choice":
-            for option in q["options"]:
-                console.print(f"  [cyan]{option}[/cyan]")
-            user_input = Prompt.ask("Enter option letter", choices=["A", "B", "C", "D"], show_choices=False)
-        else:
-            user_input = Prompt.ask("Answer (one word/symbol)")
-
-        if check_answer(user_input, q["answer"]):
-            console.print("[bold green]✔ Correct![/bold green]")
-            if "explanation" in q:
-                console.print(f"[italic cyan]💡 Explanation: {q['explanation']}[/italic cyan]")
+    for number, q in enumerate(questions, start=1):
+        if ask(q, f"{number}/{total}"):
             score += 1
         else:
-            console.print(f"[bold red]✖ Incorrect.[/bold red] Expected: [bold white]{q['answer']}[/bold white]")
-            if "explanation" in q:
-                console.print(f"[italic cyan]💡 Explanation: {q['explanation']}[/italic cyan]")
-            missed_questions.append(q)
+            missed.append(q)
 
     percentage, verdict = calculate_score(score, total)
-    save_score_history(user_name, MODULE_NAMES[module_choice], score, total, percentage, verdict)
+    save_history(name, title, score, total, percentage, verdict)
+    color = "green" if verdict == "Pass" else "red"
+    console.print()
+    console.print(
+        Panel(
+            Text.assemble((f"{score}/{total}", f"bold {color}"), f"  ({percentage}%)  ", (verdict, f"bold {color}")),
+            title="Result",
+            title_align="left",
+            border_style=color,
+            box=box.ROUNDED,
+        )
+    )
 
-    result_color = "green" if verdict == "Pass" else "red"
-    result_text = f"Final Score: {score}/{total} ({percentage}%)\nVerdict: {verdict}"
-    console.print(Panel(result_text, title="REVIEW RESULT", style=f"bold {result_color}"))
+    if missed and Prompt.ask("Try the ones you missed again?", choices=["y", "n"], default="y") == "y":
+        fixed = sum(ask(q, "Second try") for q in missed)
+        console.print(f"\n[bold]You got {fixed} of {len(missed)} right on the second try.[/bold]")
 
-    if missed_questions:
-        review_choice = Prompt.ask("\nWould you like to review and retry the questions you missed?", choices=["y", "n"], default="y")
-        if review_choice == "y":
-            console.print(Panel("MISSED QUESTIONS REVIEW ROUND", style="bold yellow"))
-            for mq in missed_questions:
-                console.print(f"\n[bold yellow]Question:[/bold yellow] {mq['question']}")
-                if mq["type"] == "multiple_choice":
-                    for option in mq["options"]:
-                        console.print(f"  [cyan]{option}[/cyan]")
-                retry_input = Prompt.ask("Retry Answer")
-                if check_answer(retry_input, mq["answer"]):
-                    console.print("[bold green]✔ Correct on review![/bold green]")
-                else:
-                    console.print(f"[bold red]Still incorrect.[/bold red] Correct answer: [bold white]{mq['answer']}[/bold white]")
-                if "explanation" in mq:
-                    console.print(f"[italic cyan]💡 Explanation: {mq['explanation']}[/italic cyan]")
+    Prompt.ask("\nPress Enter for the menu", default="", show_default=False)
 
-    console.print("\n[bold green]📊 Displaying your updated score history automatically:[/bold green]")
-    time.sleep(1)
-    view_score_history(user_name, auto_display=True)
 
-def view_score_history(current_user, auto_display=False):
-    if not auto_display:
-        console.clear()
+def ask(q, label):
+    """Show one question, read the answer and give feedback. Returns True when it is right."""
+    parts = [Text(q["question"], style="bold")]
+    if q.get("code"):
+        parts.append(Text())
+        parts.append(Syntax(q["code"], "python", theme="monokai", background_color="default"))
+    options = None
+    if q.get("options"):
+        options = random.sample(q["options"], len(q["options"]))
+        parts.append(Text())
+        for i, text in enumerate(options):
+            parts.append(Text.assemble((f"  {LETTERS[i]}  ", "bold cyan"), text))
+    console.print()
+    console.print(Panel(Group(*parts), title=label, title_align="left", border_style="blue", box=box.ROUNDED, padding=(1, 2)))
 
-    table = Table(title=f"PAST REVIEW HISTORY FOR {current_user.upper()}", style="cyan")
-    table.add_column("Timestamp", style="magenta")
-    table.add_column("Module", style="green")
-    table.add_column("Score", justify="center", style="yellow")
-    table.add_column("Percentage", justify="center", style="blue")
-    table.add_column("Verdict", justify="center", style="bold")
-
-    records_found = False
-    if os.path.exists(HISTORY_FILE):
-        try:
-            with open(HISTORY_FILE, mode="r", encoding="utf-8") as file:
-                lines = file.readlines()
-                if len(lines) > 1:
-                    for line in lines[1:]:
-                        parts = line.strip().split(",")
-                        if len(parts) >= 6:
-                            timestamp, row_user, module, score, total, percentage, verdict = parts[:7] if len(parts) >= 7 else (parts[0], current_user, parts[1], parts[2], parts[3], parts[4], parts[5])
-                            if row_user.strip().lower() == current_user.strip().lower():
-                                records_found = True
-                                verdict_style = "green" if verdict.strip() == "Pass" else "red"
-                                table.add_row(
-                                    timestamp.strip(),
-                                    module.strip(),
-                                    f"{score.strip()}/{total.strip()}",
-                                    f"{percentage.strip()}%",
-                                    f"[{verdict_style}]{verdict.strip()}[/{verdict_style}]"
-                                )
-        except Exception:
-            pass
-
-    if not records_found:
-        console.print(f"[bold yellow]No history found for '{current_user}'. Complete a review first![/bold yellow]")
+    if options:
+        letters = LETTERS[: len(options)]
+        letter = Prompt.ask("Your answer", choices=list(letters) + list(letters.lower()), show_choices=False)
+        given = options[letters.index(letter.upper())]
     else:
-        console.print(table)
+        given = Prompt.ask("Your answer")
 
-    Prompt.ask("\nPress Enter to continue")
+    correct = check_answer(given, q)
+    if correct:
+        console.print("[bold green]✔ Correct[/bold green]")
+    else:
+        console.print(Text.assemble(("✖ Not quite. ", "bold red"), "The answer is ", (q["answer"], "bold")))
+    console.print(Text(q["explanation"], style="dim"))
+    return correct
 
-def save_score_history(user_name, module, score, total, percentage, verdict):
-    file_exists = os.path.exists(HISTORY_FILE)
-    with open(HISTORY_FILE, mode="a", newline="", encoding="utf-8") as file:
-        writer = csv.writer(file)
-        if not file_exists:
-            writer.writerow(["Timestamp", "User", "Module", "Score", "Total", "Percentage", "Verdict"])
-        writer.writerow([
-            datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-            user_name,
-            module,
-            score,
-            total,
-            percentage,
-            verdict
-        ])
-        file.flush()
-        os.fsync(file.fileno())
 
-def load_module_data(filepath, module_id):
-    base_dir = os.path.dirname(os.path.abspath(__file__))
-    json_path = os.path.join(base_dir, filepath)
-    with open(json_path, "r", encoding="utf-8") as file:
+def load_topics(path=QUESTIONS_FILE):
+    with open(path, encoding="utf-8") as file:
         data = json.load(file)
-    if str(module_id) not in data:
-        raise KeyError(f"Module '{module_id}' does not exist.")
-    return data[str(module_id)]
+    topics = data.get("topics") if isinstance(data, dict) else None
+    if not topics:
+        raise ValueError("No topics found in the question file")
+    return topics
 
-def check_answer(user_answer, correct_answer):
-    if not isinstance(user_answer, str) or not isinstance(correct_answer, str):
+
+def mixed_questions(topics, size):
+    pool = [q for topic in topics for q in topic["questions"]]
+    return random.sample(pool, min(size, len(pool)))
+
+
+def normalize(answer):
+    text = str(answer).strip().lower()
+    if text.endswith("()"):
+        text = text[:-2]
+    return text.lstrip(".@").strip()
+
+
+def check_answer(given, question):
+    if not isinstance(given, str):
         return False
-    return user_answer.strip().lower() == correct_answer.strip().lower()
+    if question.get("options"):
+        return given.strip() == question["answer"]
+    accepted = [question["answer"], *question.get("accept", [])]
+    return normalize(given) in {normalize(a) for a in accepted}
+
 
 def calculate_score(correct, total):
     if total <= 0:
         return 0.0, "Fail"
-    percentage = round((correct / total) * 100, 1)
-    verdict = "Pass" if percentage >= 70.0 else "Fail"
-    return percentage, verdict
+    percentage = round(correct / total * 100, 1)
+    return percentage, "Pass" if percentage >= PASSING else "Fail"
+
+
+def history_file():
+    home = os.environ.get("PYTHON_REVIEWER_HOME")
+    folder = Path(home) if home else Path.home() / ".python-reviewer"
+    return folder / "history.csv"
+
+
+def save_history(name, title, score, total, percentage, verdict):
+    path = history_file()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    is_new = not path.exists()
+    with open(path, "a", newline="", encoding="utf-8") as file:
+        writer = csv.writer(file)
+        if is_new:
+            writer.writerow(HISTORY_HEADER)
+        writer.writerow([datetime.now().strftime("%Y-%m-%d %H:%M"), name, title, score, total, percentage, verdict])
+
+
+def read_history(name):
+    path = history_file()
+    if not path.exists():
+        return []
+    with open(path, newline="", encoding="utf-8") as file:
+        rows = list(csv.DictReader(file))
+    return [r for r in rows if (r.get("User") or "").strip().lower() == name.strip().lower()]
+
+
+def show_history(name):
+    console.clear()
+    rows = read_history(name)
+    if not rows:
+        console.print(f"[yellow]No scores yet for {name}. Finish a quiz first.[/yellow]")
+    else:
+        table = Table(title=f"Scores for {name}", box=box.SIMPLE_HEAD, title_justify="left")
+        table.add_column("When", style="dim")
+        table.add_column("Topic")
+        table.add_column("Score", justify="right")
+        table.add_column("")
+        for r in rows[-15:]:
+            color = "green" if r["Verdict"] == "Pass" else "red"
+            table.add_row(r["Timestamp"], r["Module"], f"{r['Score']}/{r['Total']} ({r['Percentage']}%)", f"[{color}]{r['Verdict']}[/{color}]")
+        console.print(table)
+        console.print(f"[dim]Saved in {history_file()}[/dim]")
+    Prompt.ask("\nPress Enter for the menu", default="", show_default=False)
+
 
 if __name__ == "__main__":
     main()
