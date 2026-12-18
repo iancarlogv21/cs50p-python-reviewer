@@ -4,23 +4,32 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cs50p-python-reviewer-ian"
-version = "1.0.4"
-description = "An interactive CLI study reviewer for CS50P students."
+version = "2.0.0"
+description = "Practice Python in your terminal: 144 questions across 12 topics, with code to read, instant explanations and score history."
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "MIT" }
 authors = [
     { name = "Ian Carlo G. Ventura" }
 ]
+keywords = ["python", "quiz", "reviewer", "learn-python", "practice", "cli", "terminal", "study"]
 dependencies = [
     "rich>=10.0.0"
 ]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Education",
+    "Topic :: Education",
 ]
 
+[project.urls]
+Homepage = "https://iancarlogv21.github.io/cs50p-python-reviewer/"
+Source = "https://github.com/iancarlogv21/cs50p-python-reviewer"
+
 [project.scripts]
+python-review = "cs50p_reviewer.project:main"
 cs50p-review = "cs50p_reviewer.project:main"
 
 [tool.setuptools]

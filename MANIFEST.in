@@ -1,2 +1,2 @@
-include questions.json
+include cs50p_reviewer/questions.json
 
