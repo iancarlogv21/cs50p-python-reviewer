@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Reviewer: practice Python one topic at a time</title>
+<meta name="description" content="A free Python reviewer: 144 questions across 12 topics, from strings and loops to classes and regular expressions, with instant explanations. Try it here or install it for your terminal.">
+<meta property="og:title" content="Python Reviewer">
+<meta property="og:description" content="144 Python questions across 12 topics, with instant explanations. Free, in your browser or your terminal.">
+<meta name="theme-color" content="#18181b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2318181b'/%3E%3Cpath d='M10 11l-4 5 4 5M22 11l4 5-4 5M18 9l-4 14' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fdfdfd; --fg: #18181b; --t2: #52525b; --t3: #8a8a93; --ln: #e4e4e7; --l2: #f4f4f5; --card: #fff;
+    --mark: #18181b; --mark-fg: #fff; --dot: #d4d4d8; --ok: #15803d; --no: #b91c1c;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111113; --fg: #ececee; --t2: #a1a1aa; --t3: #71717a; --ln: #27272a; --l2: #1c1c1f; --card: #161618;
+      --mark: #ececee; --mark-fg: #111113; --dot: #2a2a2e; --ok: #4ade80; --no: #f87171;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: var(--bg) radial-gradient(var(--dot) 1px, transparent 1.3px) 0 0 / 22px 22px fixed;
+    color: var(--fg); font: 400 16px/1.55 "Schibsted Grotesk", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--mark); color: var(--mark-fg); }
+  a { color: inherit; }
+  main { max-width: 760px; margin: 0 auto; padding: 0 22px 72px; }
+  code, pre, .mono { font-family: "Geist Mono", ui-monospace, monospace; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+
+  header { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  header b { font-weight: 600; letter-spacing: -.02em; }
+  header nav { display: flex; gap: 18px; font-size: 14.5px; color: var(--t2); }
+  header nav a { text-decoration: none; transition: color .2s; }
+  header nav a:hover { color: var(--fg); }
+
+  .intro { padding: 56px 0 30px; }
+  h1 { font-size: clamp(38px, 7vw, 58px); font-weight: 600; letter-spacing: -.045em; line-height: 1; }
+  .intro p { margin-top: 18px; max-width: 580px; font-size: 18px; color: var(--t2); }
+  .install {
+    display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; padding: 9px 9px 9px 16px; max-width: 100%;
+    border: 1px solid var(--ln); border-radius: 12px; background: var(--card); font-size: 14px;
+  }
+  .install code { overflow-x: auto; white-space: nowrap; }
+  .install code::before { content: "$ "; color: var(--t3); }
+  .copy { flex: none; border: 1px solid var(--ln); background: var(--l2); border-radius: 8px; padding: 4px 10px; font-size: 13px; transition: background .2s; }
+  .copy:hover { background: var(--ln); }
+
+  .box { border: 1px solid var(--ln); border-radius: 18px; background: var(--card); box-shadow: 0 1px 2px rgb(0 0 0 / .03), 0 12px 32px -18px rgb(0 0 0 / .14); overflow: hidden; }
+  .pick { padding: 20px 22px 18px; border-bottom: 1px solid var(--ln); }
+  .pick label { display: block; font-size: 13.5px; color: var(--t3); margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips button { border: 1px solid var(--ln); background: var(--card); border-radius: 99px; padding: 5px 12px; font-size: 14px; color: var(--t2); transition: border-color .2s, color .2s, background .2s; }
+  .chips button:hover { border-color: var(--t3); color: var(--fg); }
+  .chips button[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+
+  .quiz { padding: 22px; min-height: 380px; }
+  .bar { display: flex; align-items: center; gap: 14px; font-size: 13.5px; color: var(--t3); }
+  .track { flex: 1; height: 4px; border-radius: 99px; background: var(--l2); overflow: hidden; }
+  .track i { display: block; height: 100%; background: var(--fg); border-radius: 99px; transition: width .35s cubic-bezier(.22, 1, .36, 1); }
+  .q { margin-top: 18px; font-size: 20px; font-weight: 600; letter-spacing: -.02em; line-height: 1.35; }
+  pre { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: var(--l2); border: 1px solid var(--ln); overflow-x: auto; font-size: 14px; line-height: 1.65; }
+  .kw { color: var(--fg); font-weight: 500; }
+  .st { color: var(--t2); }
+  .nu { color: var(--t2); }
+  .cm { color: var(--t3); }
+  .opts { display: grid; gap: 8px; margin-top: 16px; }
+  .opt {
+    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 11px 14px;
+    border: 1px solid var(--ln); border-radius: 12px; background: var(--card); transition: border-color .2s, background .2s;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--t3); }
+  .opt b { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--l2); font-size: 13px; font-weight: 600; }
+  .opt span { overflow-wrap: anywhere; }
+  .opt:disabled { cursor: default; }
+  .opt.right { border-color: var(--ok); }
+  .opt.right b { background: var(--ok); color: var(--bg); }
+  .opt.wrong { border-color: var(--no); }
+  .opt.wrong b { background: var(--no); color: var(--bg); }
+  .typed { display: flex; gap: 10px; margin-top: 16px; }
+  .typed input {
+    flex: 1; min-width: 0; padding: 10px 14px; border: 1px solid var(--ln); border-radius: 12px; outline: 0;
+    background: var(--card); color: var(--fg); font: 400 16px "Geist Mono", ui-monospace, monospace;
+  }
+  .typed input:focus { border-color: var(--t3); }
+  .btn { border: 0; background: var(--fg); color: var(--bg); border-radius: 10px; padding: 9px 18px; font-size: 15px; font-weight: 500; }
+  .btn.ghost { background: var(--l2); color: var(--fg); }
+  .feedback { margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: var(--l2); }
+  .feedback strong { font-weight: 600; }
+  .feedback.ok strong { color: var(--ok); }
+  .feedback.no strong { color: var(--no); }
+  .feedback p { margin-top: 4px; color: var(--t2); font-size: 15px; }
+  .next { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+  .done { text-align: center; padding: 40px 0 20px; }
+  .done .big { font-size: 56px; font-weight: 600; letter-spacing: -.04em; line-height: 1; }
+  .done p { margin-top: 10px; color: var(--t2); }
+  .done .next { justify-content: center; margin-top: 24px; flex-wrap: wrap; }
+
+  section { margin-top: 64px; }
+  h2 { font-size: 22px; font-weight: 600; letter-spacing: -.03em; }
+  .lead { margin-top: 6px; color: var(--t2); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin-top: 18px; }
+  .grid div { border: 1px solid var(--ln); border-radius: 14px; background: var(--card); padding: 14px 16px; }
+  .grid b { font-size: 15px; font-weight: 600; }
+  .grid p { margin-top: 4px; font-size: 13.5px; color: var(--t3); }
+  .term { margin-top: 18px; }
+  .term pre { margin-top: 0; }
+  .note { margin-top: 14px; font-size: 14px; color: var(--t3); }
+
+  footer { margin-top: 72px; padding-top: 22px; border-top: 1px solid var(--ln); display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--t3); }
+  footer a { text-decoration: none; color: var(--t2); }
+  footer a:hover { color: var(--fg); }
+
+  @media (max-width: 560px) {
+    .intro { padding-top: 32px; }
+    .intro p { font-size: 16.5px; }
+    .q { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <b>Python Reviewer</b>
+    <nav>
+      <a href="https://github.com/iancarlogv21/cs50p-python-reviewer">GitHub</a>
+      <a href="https://pypi.org/project/cs50p-python-reviewer-ian/">PyPI</a>
+    </nav>
+  </header>
+
+  <div class="intro">
+    <h1>Practice Python one topic at a time.</h1>
+    <p>A free reviewer for anyone learning Python: 144 questions across 12 topics, from strings and loops to classes and regular expressions. Read real code, pick the answer, and see why right away. Try it below, or install it for your terminal.</p>
+    <div class="install"><code>pip install cs50p-python-reviewer-ian</code><button class="copy" type="button" data-copy="pip install cs50p-python-reviewer-ian">Copy</button></div>
+  </div>
+
+  <div class="box">
+    <div class="pick">
+      <label>Pick a topic</label>
+      <div class="chips" id="topics"></div>
+    </div>
+    <div class="quiz" id="quiz" aria-live="polite"></div>
+  </div>
+
+  <section>
+    <h2>What it covers</h2>
+    <p class="lead">Every code question is checked against real Python, so the answers are always right.</p>
+    <div class="grid" id="covers"></div>
+  </section>
+
+  <section>
+    <h2>Use it in your terminal</h2>
+    <p class="lead">Same questions, with colored code, a second try for the ones you miss, and your scores saved on your computer.</p>
+    <div class="term"><pre><code><span class="cm"># needs Python 3.8 or newer</span>
+pip install cs50p-python-reviewer-ian
+python-review</code></pre></div>
+  </section>
+
+  <footer>
+    <span>MIT license</span>
+    <a href="https://github.com/iancarlogv21/cs50p-python-reviewer#readme">Docs</a>
+    <a href="https://github.com/iancarlogv21/cs50p-python-reviewer/issues">Suggest a question</a>
+  </footer>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const MIXED = 15;
+const KW = /\b(def|return|for|in|if|elif|else|while|break|continue|try|except|finally|raise|class|import|from|as|with|lambda|pass|not|and|or|is|None|True|False|yield|global)\b/g;
+
+for (const b of document.querySelectorAll("[data-copy]")) {
+  b.addEventListener("click", async () => {
+    await navigator.clipboard?.writeText(b.dataset.copy);
+    b.textContent = "Copied";
+    setTimeout(() => (b.textContent = "Copy"), 1400);
+  });
+}
+
+const escCode = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+function highlight(code) {
+  return code.split("\n").map((line) => {
+    const parts = line.split(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/);
+    return parts.map((p, i) => {
+      if (i % 2) return `<span class="st">${escCode(p)}</span>`;
+      return escCode(p).replace(KW, '<span class="kw">$1</span>').replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="nu">$1</span>');
+    }).join("");
+  }).join("\n");
+}
+
+const normalize = (s) => { let t = String(s).trim().toLowerCase(); if (t.endsWith("()")) t = t.slice(0, -2); return t.replace(/^[.@]+/, "").trim(); };
+const isRight = (given, q) => q.options ? given === q.answer : [q.answer, ...(q.accept || [])].some((a) => normalize(a) === normalize(given));
+
+let topics = [];
+let state = null;
+let touched = false;
+document.addEventListener("pointerdown", () => (touched = true), { once: true });
+document.addEventListener("keydown", () => (touched = true), { once: true });
+
+function start(name, questions) {
+  state = { name, questions: shuffle(questions), i: 0, score: 0, missed: [], answered: false, retry: false };
+  render();
+}
+
+function render() {
+  const s = state;
+  if (s.i >= s.questions.length) return finish();
+  const q = s.questions[s.i];
+  s.options = q.options ? shuffle(q.options) : null;
+  s.answered = false;
+  const pct = (s.i / s.questions.length) * 100;
+  $("quiz").innerHTML = `
+    <div class="bar"><span>${s.retry ? "Second try · " : ""}${s.i + 1} of ${s.questions.length}</span><div class="track"><i style="width:${pct}%"></i></div><span>${s.score} right</span></div>
+    <div class="q">${esc(q.question)}</div>
+    ${q.code ? `<pre><code>${highlight(q.code)}</code></pre>` : ""}
+    ${s.options
+      ? `<div class="opts">${s.options.map((o, k) => `<button class="opt" type="button" data-k="${k}"><b>${"ABCD"[k]}</b><span class="${q.code ? "mono" : ""}">${esc(o)}</span></button>`).join("")}</div>`
+      : `<form class="typed" id="typed"><input id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer"><button class="btn" type="submit">Check</button></form>`}
+    <div id="after"></div>`;
+  if (!s.options && touched) $("answer").focus({ preventScroll: true });
+}
+
+function answer(given) {
+  const s = state;
+  if (s.answered) return;
+  s.answered = true;
+  const q = s.questions[s.i];
+  const ok = isRight(given, q);
+  if (ok) s.score++; else s.missed.push(q);
+  if (s.options) {
+    for (const b of document.querySelectorAll(".opt")) {
+      const text = s.options[+b.dataset.k];
+      b.disabled = true;
+      if (text === q.answer) b.classList.add("right");
+      else if (text === given) b.classList.add("wrong");
+    }
+  } else {
+    $("answer").disabled = true;
+    document.querySelector("#typed .btn").remove();
+  }
+  const last = s.i === s.questions.length - 1;
+  $("after").innerHTML = `
+    <div class="feedback ${ok ? "ok" : "no"}"><strong>${ok ? "Correct" : `Not quite. The answer is <code>${esc(q.answer)}</code>`}</strong><p>${esc(q.explanation)}</p></div>
+    <div class="next"><button class="btn" type="button" id="nextBtn">${last ? "See your score" : "Next question"}</button></div>`;
+  $("nextBtn").focus({ preventScroll: true });
+}
+
+function finish() {
+  const s = state;
+  const total = s.questions.length;
+  const pct = Math.round((s.score / total) * 1000) / 10;
+  const pass = pct >= 70;
+  $("quiz").innerHTML = `
+    <div class="done">
+      <div class="big">${s.score}/${total}</div>
+      <p>${s.retry ? "on your second try" : `${pct}%, ${pass ? "you passed" : "keep practicing, 70% passes"}`}</p>
+      <div class="next">
+        ${s.missed.length && !s.retry ? `<button class="btn" type="button" id="retryBtn">Try the ${s.missed.length} you missed</button>` : ""}
+        <button class="btn ghost" type="button" id="againBtn">Start ${esc(s.name)} again</button>
+      </div>
+    </div>`;
+  $("retryBtn")?.addEventListener("click", () => { const name = s.name; state = { name, questions: shuffle(s.missed), i: 0, score: 0, missed: [], retry: true, topicIndex: s.topicIndex }; render(); });
+  $("againBtn").addEventListener("click", () => pickTopic(s.topicIndex ?? -1));
+}
+
+function pickTopic(index) {
+  for (const b of $("topics").children) b.setAttribute("aria-pressed", String(+b.dataset.i === index));
+  if (index === -1) {
+    const pool = topics.flatMap((t) => t.questions);
+    start("the mixed quiz", shuffle(pool).slice(0, MIXED));
+  } else {
+    start(topics[index].name.toLowerCase(), topics[index].questions);
+  }
+  state.topicIndex = index;
+}
+
+$("quiz").addEventListener("click", (e) => {
+  const opt = e.target.closest(".opt");
+  if (opt && !opt.disabled) return answer(state.options[+opt.dataset.k]);
+  if (e.target.id === "nextBtn") { state.i++; render(); }
+});
+$("quiz").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const v = $("answer").value;
+  if (v.trim()) answer(v);
+});
+document.addEventListener("keydown", (e) => {
+  if (!state || state.answered || !state.options || e.target.tagName === "INPUT") return;
+  const k = "abcd".indexOf(e.key.toLowerCase());
+  if (k >= 0 && k < state.options.length) answer(state.options[k]);
+});
+$("topics").addEventListener("click", (e) => {
+  const i = e.target.dataset?.i;
+  if (i !== undefined) pickTopic(+i);
+});
+
+fetch("questions.json").then((r) => r.json()).then((data) => {
+  topics = data.topics;
+  $("topics").innerHTML = `<button type="button" data-i="-1">Mixed quiz</button>` + topics.map((t, i) => `<button type="button" data-i="${i}">${esc(t.name)}</button>`).join("");
+  $("covers").innerHTML = topics.map((t) => `<div><b>${esc(t.name)}</b><p>${t.questions.length} questions</p></div>`).join("");
+  pickTopic(-1);
+}).catch(() => {
+  $("quiz").innerHTML = '<p class="note">The questions could not be loaded. Refresh to try again.</p>';
+});
+</script>
+</body>
+</html>
