@@ -1,335 +1,1627 @@
 {
-  "0": [
+  "topics": [
     {
-      "type": "multiple_choice",
-      "question": "Which built-in function outputs text directly to the console?",
-      "options": ["A) input()", "B) print()", "C) format()", "D) display()"],
-      "answer": "B",
-      "explanation": "The print() function is built into Python to output text directly to the console."
+      "id": "basics",
+      "name": "Variables, types and math",
+      "questions": [
+        {
+          "question": "What does this print?",
+          "code": "print(7 // 2)",
+          "options": [
+            "3.5",
+            "3",
+            "4",
+            "3.0"
+          ],
+          "answer": "3",
+          "explanation": "// is floor division: it divides and drops the part after the decimal point."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print(7 % 3)",
+          "options": [
+            "1",
+            "2",
+            "2.33",
+            "0"
+          ],
+          "answer": "1",
+          "explanation": "% gives the remainder: 7 divided by 3 is 2, remainder 1."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print(2 ** 3)",
+          "options": [
+            "6",
+            "8",
+            "9",
+            "5"
+          ],
+          "answer": "8",
+          "explanation": "** raises to a power: 2 to the 3rd power is 8."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print(type(3.0))",
+          "options": [
+            "<class 'int'>",
+            "<class 'float'>",
+            "<class 'str'>",
+            "<class 'number'>"
+          ],
+          "answer": "<class 'float'>",
+          "explanation": "A number with a decimal point is a float, even when the decimal part is 0."
+        },
+        {
+          "question": "Which built-in function tells you the type of a value?",
+          "answer": "type",
+          "accept": [
+            "type()"
+          ],
+          "explanation": "type(value) returns its class, such as int, str or list."
+        },
+        {
+          "question": "What does this print?",
+          "code": "x = \"5\"\ny = 2\nprint(x * y)",
+          "options": [
+            "10",
+            "55",
+            "52",
+            "An error"
+          ],
+          "answer": "55",
+          "explanation": "x is the text \"5\". Multiplying text by a number repeats it, so you get \"55\"."
+        },
+        {
+          "question": "What type does input() always return?",
+          "options": [
+            "str",
+            "int",
+            "Whatever type the user typed",
+            "None"
+          ],
+          "answer": "str",
+          "explanation": "input() always gives back text. Use int() or float() to turn it into a number."
+        },
+        {
+          "question": "Which built-in function turns the text \"42\" into the number 42?",
+          "answer": "int",
+          "accept": [
+            "int()"
+          ],
+          "explanation": "int(\"42\") returns the integer 42."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print(10 / 5)",
+          "options": [
+            "2",
+            "2.0",
+            "2.5",
+            "0"
+          ],
+          "answer": "2.0",
+          "explanation": "/ always returns a float in Python 3, even when the division is exact."
+        },
+        {
+          "question": "Which of these is NOT a valid variable name?",
+          "options": [
+            "my_var",
+            "_count",
+            "2nd_place",
+            "total2"
+          ],
+          "answer": "2nd_place",
+          "explanation": "A name can hold letters, digits and underscores, but it can't start with a digit."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print(round(2.5))",
+          "options": [
+            "2",
+            "3",
+            "2.5",
+            "3.0"
+          ],
+          "answer": "2",
+          "explanation": "round() rounds a value exactly halfway to the nearest even number, so 2.5 becomes 2 and 3.5 becomes 4."
+        },
+        {
+          "question": "What does this print?",
+          "code": "x = 5\nx -= 2\nx -= 1\nprint(x)",
+          "options": [
+            "2",
+            "1",
+            "0",
+            "-1"
+          ],
+          "answer": "2",
+          "explanation": "-= subtracts and saves the result: x starts at 5, becomes 3, then 2."
+        }
+      ]
     },
     {
-      "type": "identification",
-      "question": "Which string method removes whitespace from both ends of a string?",
-      "options": [],
-      "answer": "strip",
-      "explanation": "The strip() method removes leading and trailing spaces or specified characters from a string."
+      "id": "strings",
+      "name": "Strings",
+      "questions": [
+        {
+          "question": "What does this print?",
+          "code": "s = \"Python\"\nprint(s[0])",
+          "options": [
+            "P",
+            "y",
+            "n",
+            "Python"
+          ],
+          "answer": "P",
+          "explanation": "Indexes start at 0, so [0] is the first character."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print(\"Python\"[-1])",
+          "options": [
+            "P",
+            "o",
+            "n",
+            "An error"
+          ],
+          "answer": "n",
+          "explanation": "Negative indexes count from the end: -1 is the last character."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print(\"Python\"[1:4])",
+          "options": [
+            "Pyt",
+            "yth",
+            "ytho",
+            "ython"
+          ],
+          "answer": "yth",
+          "explanation": "A slice [1:4] starts at index 1 and stops before index 4."
+        },
+        {
+          "question": "Which string method removes spaces from both ends of a string?",
+          "answer": "strip",
+          "accept": [
+            "strip()",
+            ".strip()",
+            "str.strip"
+          ],
+          "explanation": "\"  hi  \".strip() returns \"hi\". lstrip() and rstrip() clean just one side."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print(\"hello\".upper())",
+          "options": [
+            "hello",
+            "HELLO",
+            "Hello",
+            "hELLO"
+          ],
+          "answer": "HELLO",
+          "explanation": "upper() returns a copy with every letter in capitals."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print(len(\"hi there\"))",
+          "options": [
+            "7",
+            "8",
+            "2",
+            "9"
+          ],
+          "answer": "8",
+          "explanation": "len() counts every character, spaces included."
+        },
+        {
+          "question": "What does this print?",
+          "code": "name = \"Ana\"\nprint(f\"Hi, {name}!\")",
+          "options": [
+            "Hi, {name}!",
+            "Hi, Ana!",
+            "Hi, name!",
+            "An error"
+          ],
+          "answer": "Hi, Ana!",
+          "explanation": "An f-string fills in each {expression} with its value."
+        },
+        {
+          "question": "Which string method breaks \"a,b,c\" into [\"a\", \"b\", \"c\"] when you give it \",\"?",
+          "answer": "split",
+          "accept": [
+            "split()",
+            ".split()",
+            "str.split"
+          ],
+          "explanation": "\"a,b,c\".split(\",\") splits the text at every comma."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print(\", \".join([\"a\", \"b\", \"c\"]))",
+          "options": [
+            "a, b, c",
+            "abc",
+            "['a', 'b', 'c']",
+            "a,b,c"
+          ],
+          "answer": "a, b, c",
+          "explanation": "join() glues the items together with the text it is called on, here \", \"."
+        },
+        {
+          "question": "What happens when this runs?",
+          "code": "s = \"cat\"\ns[0] = \"b\"",
+          "options": [
+            "s becomes \"bat\"",
+            "TypeError",
+            "s becomes \"bcat\"",
+            "Nothing happens"
+          ],
+          "answer": "TypeError",
+          "explanation": "Strings can't be changed in place. Build a new one instead, such as \"b\" + s[1:]."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print(\"ab\" * 3)",
+          "options": [
+            "ababab",
+            "ab3",
+            "ab ab ab",
+            "An error"
+          ],
+          "answer": "ababab",
+          "explanation": "Multiplying a string by a number repeats it."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print(\"Python\".find(\"th\"))",
+          "options": [
+            "2",
+            "3",
+            "1",
+            "-1"
+          ],
+          "answer": "2",
+          "explanation": "find() returns the index where the text first appears, or -1 if it isn't there."
+        }
+      ]
     },
     {
-      "type": "multiple_choice",
-      "question": "What is the return type of the built-in input() function?",
-      "options": ["A) int", "B) float", "C) str", "D) bool"],
-      "answer": "C",
-      "explanation": "The input() function always returns user input as a string (str) data type by default."
+      "id": "conditions",
+      "name": "Conditions and booleans",
+      "questions": [
+        {
+          "question": "Which keyword does Python use for \"else if\"?",
+          "answer": "elif",
+          "accept": [
+            "elif:"
+          ],
+          "explanation": "Python chains conditions with if, elif and else."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print(bool(\"\"))",
+          "options": [
+            "True",
+            "False",
+            "None",
+            "An error"
+          ],
+          "answer": "False",
+          "explanation": "An empty string counts as False. Any text with at least one character counts as True."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print(bool(\"False\"))",
+          "options": [
+            "True",
+            "False",
+            "None",
+            "An error"
+          ],
+          "answer": "True",
+          "explanation": "\"False\" is a non-empty string, so it counts as True. Only the empty string is False."
+        },
+        {
+          "question": "What does this print?",
+          "code": "x = 5\nprint(x > 3 and x < 10)",
+          "options": [
+            "True",
+            "False",
+            "5",
+            "An error"
+          ],
+          "answer": "True",
+          "explanation": "and is True only when both sides are True: 5 > 3 and 5 < 10 both hold."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print(not True or True)",
+          "options": [
+            "True",
+            "False",
+            "None",
+            "An error"
+          ],
+          "answer": "True",
+          "explanation": "not runs before or: not True is False, and False or True is True."
+        },
+        {
+          "question": "Which operator checks that two values are NOT equal?",
+          "options": [
+            "<>",
+            "!=",
+            "=/=",
+            "not="
+          ],
+          "answer": "!=",
+          "explanation": "!= is True when the two sides differ. == checks that they are equal."
+        },
+        {
+          "question": "What does this print?",
+          "code": "x = 0\nif x:\n    print(\"yes\")\nelse:\n    print(\"no\")",
+          "options": [
+            "yes",
+            "no",
+            "0",
+            "Nothing"
+          ],
+          "answer": "no",
+          "explanation": "0 counts as False, so the else branch runs."
+        },
+        {
+          "question": "Which two keywords does Python use for pattern matching (Python 3.10 and newer)?",
+          "options": [
+            "switch and case",
+            "match and case",
+            "select and when",
+            "if and case"
+          ],
+          "answer": "match and case",
+          "explanation": "match value: followed by case blocks checks a value against several patterns."
+        },
+        {
+          "question": "What does this print?",
+          "code": "a = [1]\nb = [1]\nprint(a == b, a is b)",
+          "options": [
+            "True True",
+            "True False",
+            "False False",
+            "False True"
+          ],
+          "answer": "True False",
+          "explanation": "== compares the values, which are equal. is checks whether both names point to the same object, and these are two separate lists."
+        },
+        {
+          "question": "Which operator checks whether a value is in a list, as in 3 ___ [1, 2, 3]?",
+          "answer": "in",
+          "explanation": "in returns True when the value is found. not in checks the opposite."
+        },
+        {
+          "question": "What does this print?",
+          "code": "age = 20\nprint(\"adult\" if age >= 18 else \"minor\")",
+          "options": [
+            "adult",
+            "minor",
+            "True",
+            "An error"
+          ],
+          "answer": "adult",
+          "explanation": "x if condition else y picks x when the condition is True."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print(1 < 2 < 3)",
+          "options": [
+            "True",
+            "False",
+            "An error",
+            "1"
+          ],
+          "answer": "True",
+          "explanation": "Comparisons can be chained: 1 < 2 < 3 means 1 < 2 and 2 < 3."
+        }
+      ]
     },
     {
-      "type": "identification",
-      "question": "Which built-in function converts a value into an integer?",
-      "options": [],
-      "answer": "int",
-      "explanation": "The int() function constructs an integer number from an integer literal, float, or valid string."
+      "id": "loops",
+      "name": "Loops",
+      "questions": [
+        {
+          "question": "What does this print?",
+          "code": "for i in range(3):\n    print(i, end=\" \")",
+          "options": [
+            "0 1 2",
+            "1 2 3",
+            "0 1 2 3",
+            "1 2"
+          ],
+          "answer": "0 1 2",
+          "explanation": "range(3) counts 0, 1, 2: it starts at 0 and stops before 3."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print(list(range(2, 10, 3)))",
+          "options": [
+            "[2, 5, 8]",
+            "[2, 5, 8, 11]",
+            "[2, 3, 4]",
+            "[3, 6, 9]"
+          ],
+          "answer": "[2, 5, 8]",
+          "explanation": "range(start, stop, step): start at 2, add 3 each time, stop before 10."
+        },
+        {
+          "question": "Which keyword stops a loop right away?",
+          "answer": "break",
+          "explanation": "break leaves the loop and continues after it."
+        },
+        {
+          "question": "Which keyword skips to the next round of a loop?",
+          "answer": "continue",
+          "explanation": "continue jumps straight to the next item or check, skipping the rest of the body."
+        },
+        {
+          "question": "What does this print?",
+          "code": "n = 0\nwhile n < 3:\n    n += 1\nprint(n)",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "0"
+          ],
+          "answer": "3",
+          "explanation": "The loop adds 1 until n < 3 is no longer True, which happens when n is 3."
+        },
+        {
+          "question": "What does this print?",
+          "code": "for i, c in enumerate(\"ab\"):\n    print(i, c, end=\" \")",
+          "options": [
+            "0 a 1 b",
+            "1 a 2 b",
+            "a 0 b 1",
+            "An error"
+          ],
+          "answer": "0 a 1 b",
+          "explanation": "enumerate() gives each item with its index, starting at 0."
+        },
+        {
+          "question": "What does this print?",
+          "code": "for i in range(3):\n    if i == 5:\n        break\nelse:\n    print(\"done\")",
+          "options": [
+            "done",
+            "Nothing",
+            "5",
+            "An error"
+          ],
+          "answer": "done",
+          "explanation": "A loop's else block runs when the loop finishes without hitting break."
+        },
+        {
+          "question": "What does this print?",
+          "code": "total = 0\nfor n in [1, 2, 3]:\n    total += n\nprint(total)",
+          "options": [
+            "6",
+            "123",
+            "3",
+            "0"
+          ],
+          "answer": "6",
+          "explanation": "The loop adds each number to total: 1 + 2 + 3."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print(list(range(5))[-1])",
+          "options": [
+            "5",
+            "4",
+            "0",
+            "-1"
+          ],
+          "answer": "4",
+          "explanation": "range(5) is 0 to 4, and [-1] takes the last one."
+        },
+        {
+          "question": "What does this print?",
+          "code": "for x in range(1, 4):\n    print(x * \"*\", end=\" \")",
+          "options": [
+            "* ** ***",
+            "*** ** *",
+            "* * *",
+            "1 2 3"
+          ],
+          "answer": "* ** ***",
+          "explanation": "Multiplying \"*\" by x repeats it x times, for x = 1, 2 and 3."
+        },
+        {
+          "question": "Which built-in function walks through two lists side by side, as in for a, b in ___(names, ages)?",
+          "answer": "zip",
+          "accept": [
+            "zip()"
+          ],
+          "explanation": "zip() pairs the first items, then the second items, and so on."
+        },
+        {
+          "question": "How many times does a while True: loop run if nothing inside it breaks or returns?",
+          "options": [
+            "Once",
+            "Never",
+            "Forever",
+            "Until it reaches 1000"
+          ],
+          "answer": "Forever",
+          "explanation": "while True: never becomes False, so the loop only ends with break, return or an error."
+        }
+      ]
     },
     {
-      "type": "multiple_choice",
-      "question": "Which operator is used to perform exponentiation in Python?",
-      "options": ["A) ^", "B) **", "C) //", "D) %"],
-      "answer": "B",
-      "explanation": "The double asterisk (**) operator is used for raising a number to a power in Python."
-    }
-  ],
-  "1": [
-    {
-      "type": "identification",
-      "question": "What conditional keyword is Python's abbreviation for 'else if'?",
-      "options": [],
-      "answer": "elif",
-      "explanation": "Python uses 'elif' instead of 'else if' to chain conditional checks cleanly."
+      "id": "lists",
+      "name": "Lists and tuples",
+      "questions": [
+        {
+          "question": "What does this print?",
+          "code": "nums = [3, 1, 2]\nnums.sort()\nprint(nums)",
+          "options": [
+            "[3, 1, 2]",
+            "[1, 2, 3]",
+            "[3, 2, 1]",
+            "None"
+          ],
+          "answer": "[1, 2, 3]",
+          "explanation": "sort() changes the list itself into order."
+        },
+        {
+          "question": "What does this print?",
+          "code": "nums = [3, 1, 2]\nprint(sorted(nums), nums)",
+          "options": [
+            "[1, 2, 3] [3, 1, 2]",
+            "[1, 2, 3] [1, 2, 3]",
+            "None [3, 1, 2]",
+            "[3, 1, 2] [1, 2, 3]"
+          ],
+          "answer": "[1, 2, 3] [3, 1, 2]",
+          "explanation": "sorted() returns a new sorted list and leaves the original alone."
+        },
+        {
+          "question": "Which list method adds one item to the end of a list?",
+          "answer": "append",
+          "accept": [
+            "append()",
+            ".append()"
+          ],
+          "explanation": "items.append(x) puts x at the end. extend() adds every item of another list."
+        },
+        {
+          "question": "What does this print?",
+          "code": "a = [1, 2, 3]\nprint(a[-2])",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "An error"
+          ],
+          "answer": "2",
+          "explanation": "-2 is the second item from the end."
+        },
+        {
+          "question": "What does this print?",
+          "code": "a = [1, 2, 3, 4, 5]\nprint(a[::2])",
+          "options": [
+            "[1, 3, 5]",
+            "[2, 4]",
+            "[1, 2]",
+            "[5, 3, 1]"
+          ],
+          "answer": "[1, 3, 5]",
+          "explanation": "[::2] takes every second item, starting at the first."
+        },
+        {
+          "question": "What does this print?",
+          "code": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)",
+          "options": [
+            "[1, 2]",
+            "[1, 2, 3]",
+            "[3]",
+            "An error"
+          ],
+          "answer": "[1, 2, 3]",
+          "explanation": "b = a doesn't copy the list. Both names point to the same list, so changing one changes both. Use a.copy() for a real copy."
+        },
+        {
+          "question": "What happens when this runs?",
+          "code": "t = (1, 2, 3)\nt[0] = 9",
+          "options": [
+            "t becomes (9, 2, 3)",
+            "TypeError",
+            "IndexError",
+            "Nothing happens"
+          ],
+          "answer": "TypeError",
+          "explanation": "Tuples can't be changed after they are made. Use a list when the items need to change."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print(len([1, [2, 3], 4]))",
+          "options": [
+            "3",
+            "4",
+            "2",
+            "5"
+          ],
+          "answer": "3",
+          "explanation": "The inner list counts as one item: 1, [2, 3] and 4."
+        },
+        {
+          "question": "Which list method removes the last item and gives it back to you?",
+          "answer": "pop",
+          "accept": [
+            "pop()",
+            ".pop()"
+          ],
+          "explanation": "items.pop() removes and returns the last item. pop(0) does the same for the first."
+        },
+        {
+          "question": "What does this print?",
+          "code": "a = [1, 2] + [3]\nprint(a)",
+          "options": [
+            "[1, 2, 3]",
+            "[1, 2, [3]]",
+            "[4, 2]",
+            "An error"
+          ],
+          "answer": "[1, 2, 3]",
+          "explanation": "+ joins two lists into a new one."
+        },
+        {
+          "question": "What does this print?",
+          "code": "x, y = (4, 5)\nprint(y)",
+          "options": [
+            "4",
+            "5",
+            "(4, 5)",
+            "An error"
+          ],
+          "answer": "5",
+          "explanation": "Unpacking assigns each item to a name in order: x gets 4 and y gets 5."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print([0] * 3)",
+          "options": [
+            "[0, 0, 0]",
+            "[0]",
+            "[3]",
+            "0"
+          ],
+          "answer": "[0, 0, 0]",
+          "explanation": "Multiplying a list repeats its items."
+        }
+      ]
     },
     {
-      "type": "multiple_choice",
-      "question": "What structural pattern matching keyword was introduced in Python 3.10?",
-      "options": ["A) switch", "B) match", "C) select", "D) case"],
-      "answer": "B",
-      "explanation": "Python 3.10 introduced structural pattern matching using the 'match' and 'case' keywords."
+      "id": "dicts",
+      "name": "Dictionaries and sets",
+      "questions": [
+        {
+          "question": "What does this print?",
+          "code": "ages = {\"ana\": 20}\nprint(ages[\"ana\"])",
+          "options": [
+            "20",
+            "ana",
+            "{'ana': 20}",
+            "An error"
+          ],
+          "answer": "20",
+          "explanation": "dict[key] looks up the value stored under that key."
+        },
+        {
+          "question": "What does this print?",
+          "code": "ages = {\"ana\": 20}\nprint(ages.get(\"ben\"))",
+          "options": [
+            "None",
+            "0",
+            "KeyError",
+            "False"
+          ],
+          "answer": "None",
+          "explanation": "get() returns None for a missing key instead of raising an error."
+        },
+        {
+          "question": "What happens when this runs?",
+          "code": "ages = {\"ana\": 20}\nprint(ages[\"ben\"])",
+          "options": [
+            "It prints None",
+            "KeyError",
+            "It prints 0",
+            "IndexError"
+          ],
+          "answer": "KeyError",
+          "explanation": "Square brackets raise KeyError when the key is missing. Use get() or check with in first."
+        },
+        {
+          "question": "Which dictionary method gives you (key, value) pairs to loop over?",
+          "answer": "items",
+          "accept": [
+            "items()",
+            ".items()"
+          ],
+          "explanation": "for key, value in d.items(): visits every pair. keys() and values() give one side each."
+        },
+        {
+          "question": "What does this print?",
+          "code": "d = {\"a\": 1}\nd[\"a\"] = 2\nprint(d)",
+          "options": [
+            "{'a': 1}",
+            "{'a': 2}",
+            "{'a': 1, 'a': 2}",
+            "An error"
+          ],
+          "answer": "{'a': 2}",
+          "explanation": "Assigning to an existing key replaces its value. Keys are unique."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print(len({\"a\": 1, \"b\": 2}))",
+          "options": [
+            "2",
+            "4",
+            "1",
+            "3"
+          ],
+          "answer": "2",
+          "explanation": "len() of a dictionary counts its keys."
+        },
+        {
+          "question": "What does this print?",
+          "code": "s = {1, 2, 2, 3}\nprint(len(s))",
+          "options": [
+            "4",
+            "3",
+            "2",
+            "An error"
+          ],
+          "answer": "3",
+          "explanation": "A set keeps each value only once, so the second 2 is dropped."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print({1, 2} & {2, 3})",
+          "options": [
+            "{2}",
+            "{1, 2, 3}",
+            "{1, 3}",
+            "set()"
+          ],
+          "answer": "{2}",
+          "explanation": "& keeps only the values found in both sets."
+        },
+        {
+          "question": "Which of these can be used as a dictionary key?",
+          "options": [
+            "(1, 2)",
+            "[1, 2]",
+            "{1: 2}",
+            "{1, 2}"
+          ],
+          "answer": "(1, 2)",
+          "explanation": "Keys must be hashable, which means they can't change. A tuple works; lists, dictionaries and sets don't."
+        },
+        {
+          "question": "What does this print?",
+          "code": "d = {\"x\": 1, \"y\": 2}\nprint(\"y\" in d)",
+          "options": [
+            "True",
+            "False",
+            "2",
+            "An error"
+          ],
+          "answer": "True",
+          "explanation": "in checks the keys of a dictionary."
+        },
+        {
+          "question": "Which dictionary method returns a value or a default you choose, as in d.___(\"k\", 0)?",
+          "answer": "get",
+          "accept": [
+            "get()",
+            ".get()"
+          ],
+          "explanation": "d.get(\"k\", 0) returns 0 when \"k\" is missing."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print(set(\"hello\") == set(\"ohel\"))",
+          "options": [
+            "True",
+            "False",
+            "An error",
+            "None"
+          ],
+          "answer": "True",
+          "explanation": "set() keeps each letter once and ignores order, so both sets are {h, e, l, o}."
+        }
+      ]
     },
     {
-      "type": "multiple_choice",
-      "question": "Which comparison operator checks if two values are NOT equal[cite: 8]?",
-      "options": ["A) <>", "B) !=", "C) ==", "D) not"],
-      "answer": "B",
-      "explanation": "The '!=' operator evaluates to True if the operands on either side are not equal."
+      "id": "functions",
+      "name": "Functions",
+      "questions": [
+        {
+          "question": "Which keyword defines a function?",
+          "answer": "def",
+          "explanation": "def name(parameters): starts a function."
+        },
+        {
+          "question": "What does this print?",
+          "code": "def f():\n    pass\nprint(f())",
+          "options": [
+            "None",
+            "pass",
+            "0",
+            "Nothing"
+          ],
+          "answer": "None",
+          "explanation": "A function without a return statement gives back None."
+        },
+        {
+          "question": "What does this print?",
+          "code": "def greet(name=\"world\"):\n    return \"hi \" + name\nprint(greet())",
+          "options": [
+            "hi world",
+            "hi name",
+            "hi ",
+            "An error"
+          ],
+          "answer": "hi world",
+          "explanation": "name=\"world\" is a default value, used when no argument is given."
+        },
+        {
+          "question": "What does this print?",
+          "code": "def add(*nums):\n    return sum(nums)\nprint(add(1, 2, 3))",
+          "options": [
+            "6",
+            "(1, 2, 3)",
+            "123",
+            "An error"
+          ],
+          "answer": "6",
+          "explanation": "*nums collects every argument into a tuple, which sum() adds up."
+        },
+        {
+          "question": "What does this print?",
+          "code": "def f(a, b):\n    return a - b\nprint(f(b=1, a=5))",
+          "options": [
+            "4",
+            "-4",
+            "6",
+            "An error"
+          ],
+          "answer": "4",
+          "explanation": "Keyword arguments are matched by name, not position: a is 5 and b is 1."
+        },
+        {
+          "question": "Which keyword sends a value back from a function?",
+          "answer": "return",
+          "explanation": "return value ends the function and hands value to the caller."
+        },
+        {
+          "question": "What does this print?",
+          "code": "x = 1\ndef f():\n    x = 2\nf()\nprint(x)",
+          "options": [
+            "1",
+            "2",
+            "None",
+            "An error"
+          ],
+          "answer": "1",
+          "explanation": "x = 2 inside the function makes a new local x. The outer x is unchanged."
+        },
+        {
+          "question": "What does this print?",
+          "code": "square = lambda n: n * n\nprint(square(4))",
+          "options": [
+            "16",
+            "8",
+            "4",
+            "An error"
+          ],
+          "answer": "16",
+          "explanation": "lambda makes a small function in one expression: n * n."
+        },
+        {
+          "question": "What does this print?",
+          "code": "def f(items=[]):\n    items.append(1)\n    return items\nf()\nprint(f())",
+          "options": [
+            "[1]",
+            "[1, 1]",
+            "[]",
+            "An error"
+          ],
+          "answer": "[1, 1]",
+          "explanation": "A default list is made once and shared by every call. Use items=None and create the list inside the function instead."
+        },
+        {
+          "question": "What does this print?",
+          "code": "def info(**kw):\n    return list(kw)\nprint(info(a=1, b=2))",
+          "options": [
+            "['a', 'b']",
+            "[1, 2]",
+            "{'a': 1, 'b': 2}",
+            "An error"
+          ],
+          "answer": "['a', 'b']",
+          "explanation": "**kw collects keyword arguments into a dictionary. list() of a dictionary gives its keys."
+        },
+        {
+          "question": "Which keyword lets a function change a variable defined at the top level of the file?",
+          "answer": "global",
+          "explanation": "global x inside a function makes x = ... change the top-level x. Returning a value is usually cleaner."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print(list(map(str.upper, [\"a\", \"b\"])))",
+          "options": [
+            "['A', 'B']",
+            "['a', 'b']",
+            "AB",
+            "An error"
+          ],
+          "answer": "['A', 'B']",
+          "explanation": "map() calls str.upper on every item."
+        }
+      ]
     },
     {
-      "type": "identification",
-      "question": "Which logical operator evaluates to True only if both expressions are True[cite: 8]?",
-      "options": [],
-      "answer": "and",
-      "explanation": "The 'and' operator requires all connected boolean conditions to be True for the overall statement to be True."
+      "id": "errors",
+      "name": "Errors and exceptions",
+      "questions": [
+        {
+          "question": "Which keyword starts the block that handles an error raised in try?",
+          "answer": "except",
+          "explanation": "try: runs code, and except SomeError: runs only if that error happens."
+        },
+        {
+          "question": "What happens when this runs?",
+          "code": "print(1 / 0)",
+          "options": [
+            "It prints 0",
+            "It prints inf",
+            "ZeroDivisionError",
+            "ValueError"
+          ],
+          "answer": "ZeroDivisionError",
+          "explanation": "Dividing by zero raises ZeroDivisionError."
+        },
+        {
+          "question": "What happens when this runs?",
+          "code": "int(\"abc\")",
+          "options": [
+            "It returns 0",
+            "TypeError",
+            "ValueError",
+            "NameError"
+          ],
+          "answer": "ValueError",
+          "explanation": "int() raises ValueError when the text isn't a whole number."
+        },
+        {
+          "question": "What happens when this runs?",
+          "code": "[1, 2][5]",
+          "options": [
+            "It returns None",
+            "IndexError",
+            "KeyError",
+            "ValueError"
+          ],
+          "answer": "IndexError",
+          "explanation": "IndexError means the position is past the end of the list."
+        },
+        {
+          "question": "What happens when this runs?",
+          "code": "\"2\" + 2",
+          "options": [
+            "It gives \"22\"",
+            "It gives 4",
+            "TypeError",
+            "ValueError"
+          ],
+          "answer": "TypeError",
+          "explanation": "Python won't add text and a number. Convert one first: \"2\" + str(2) or int(\"2\") + 2."
+        },
+        {
+          "question": "Which keyword raises an error on purpose?",
+          "answer": "raise",
+          "explanation": "raise ValueError(\"message\") stops the code with that error."
+        },
+        {
+          "question": "Which block always runs at the end of a try, whether an error happened or not?",
+          "answer": "finally",
+          "explanation": "finally: is for cleanup that must always happen."
+        },
+        {
+          "question": "What does this print?",
+          "code": "try:\n    x = int(\"5\")\nexcept ValueError:\n    print(\"bad\")\nelse:\n    print(\"ok\")",
+          "options": [
+            "ok",
+            "bad",
+            "ok bad",
+            "Nothing"
+          ],
+          "answer": "ok",
+          "explanation": "else runs only when the try block finished without an error."
+        },
+        {
+          "question": "What does this print?",
+          "code": "try:\n    print(\"a\", end=\" \")\n    1 / 0\n    print(\"b\", end=\" \")\nexcept ZeroDivisionError:\n    print(\"c\")",
+          "options": [
+            "a c",
+            "a b c",
+            "a b",
+            "c"
+          ],
+          "answer": "a c",
+          "explanation": "The error stops the try block right away, so \"b\" is never printed."
+        },
+        {
+          "question": "What happens when this runs?",
+          "code": "print(undefined_name)",
+          "options": [
+            "It prints None",
+            "NameError",
+            "ValueError",
+            "It prints undefined_name"
+          ],
+          "answer": "NameError",
+          "explanation": "NameError means Python doesn't know that name yet: it was never assigned or is misspelled."
+        },
+        {
+          "question": "In except ValueError as e:, what is e?",
+          "options": [
+            "The error object that was raised",
+            "The line number",
+            "True or False",
+            "The value that caused it"
+          ],
+          "answer": "The error object that was raised",
+          "explanation": "e holds the error itself; str(e) gives its message."
+        },
+        {
+          "question": "Which habit catches errors best?",
+          "options": [
+            "A bare except:",
+            "except Exception: everywhere",
+            "Catching the specific error you expect, like except ValueError:",
+            "Wrapping the whole program in one try"
+          ],
+          "answer": "Catching the specific error you expect, like except ValueError:",
+          "explanation": "Catching only the error you expect keeps real bugs visible instead of hiding them."
+        }
+      ]
     },
     {
-      "type": "multiple_choice",
-      "question": "What does bool(0) evaluate to in Python[cite: 8]?",
-      "options": ["A) True", "B) False", "C) None", "D) Error"],
-      "answer": "B",
-      "explanation": "In Python, the number 0 is considered falsy, so bool(0) evaluates to False."
-    }
-  ],
-  "2": [
-    {
-      "type": "multiple_choice",
-      "question": "Which loop control keyword immediately skips the current iteration and jumps to the next loop cycle[cite: 7]?",
-      "options": ["A) continue", "B) pass", "C) break", "D) exit"],
-      "answer": "A",
-      "explanation": "The 'continue' statement skips the rest of the current loop iteration and moves directly to the next cycle."
+      "id": "files",
+      "name": "Files",
+      "questions": [
+        {
+          "question": "Which open() mode adds to the end of a file without erasing it?",
+          "options": [
+            "\"r\"",
+            "\"w\"",
+            "\"a\"",
+            "\"x\""
+          ],
+          "answer": "\"a\"",
+          "explanation": "\"a\" appends. \"w\" erases the file first, \"r\" only reads, and \"x\" creates a new file."
+        },
+        {
+          "question": "What does mode \"w\" do to a file that already exists?",
+          "options": [
+            "Adds to the end",
+            "Empties it before writing",
+            "Raises an error",
+            "Opens it read-only"
+          ],
+          "answer": "Empties it before writing",
+          "explanation": "\"w\" starts the file over. Use \"a\" to keep what's there."
+        },
+        {
+          "question": "Which keyword opens a file so it is closed for you automatically?",
+          "answer": "with",
+          "explanation": "with open(path) as f: closes the file when the block ends, even after an error."
+        },
+        {
+          "question": "After lines = f.readlines(), what is lines?",
+          "options": [
+            "One long string",
+            "A list of strings, one per line",
+            "The number of lines",
+            "A list of words"
+          ],
+          "answer": "A list of strings, one per line",
+          "explanation": "readlines() returns every line as a string in a list, each still ending in \"\\n\"."
+        },
+        {
+          "question": "Which standard library module reads and writes CSV files?",
+          "answer": "csv",
+          "explanation": "import csv gives you csv.reader, csv.writer, csv.DictReader and csv.DictWriter."
+        },
+        {
+          "question": "Which csv tool reads each row as a dictionary keyed by the header row?",
+          "options": [
+            "csv.reader",
+            "csv.DictReader",
+            "csv.RowReader",
+            "csv.DictWriter"
+          ],
+          "answer": "csv.DictReader",
+          "explanation": "DictReader uses the first row as keys, so you can write row[\"name\"]."
+        },
+        {
+          "question": "What happens when you open a file that doesn't exist with mode \"r\"?",
+          "options": [
+            "An empty file is created",
+            "FileNotFoundError",
+            "It returns None",
+            "IndexError"
+          ],
+          "answer": "FileNotFoundError",
+          "explanation": "Reading needs the file to exist. Modes \"w\" and \"a\" create it instead."
+        },
+        {
+          "question": "Does f.write(\"hi\") add a new line after the text?",
+          "options": [
+            "Yes, always",
+            "No, add \"\\n\" yourself",
+            "Only on Windows",
+            "Only in mode \"a\""
+          ],
+          "answer": "No, add \"\\n\" yourself",
+          "explanation": "write() saves exactly what you give it. print(..., file=f) is the one that adds a new line."
+        },
+        {
+          "question": "Which standard library module turns Python data into JSON text and back?",
+          "answer": "json",
+          "explanation": "json.dumps() and json.dump() write JSON; json.loads() and json.load() read it."
+        },
+        {
+          "question": "What does this print?",
+          "code": "import json\nprint(json.dumps({\"a\": 1}))",
+          "options": [
+            "{\"a\": 1}",
+            "{'a': 1}",
+            "a: 1",
+            "An error"
+          ],
+          "answer": "{\"a\": 1}",
+          "explanation": "json.dumps() returns JSON text, which uses double quotes."
+        },
+        {
+          "question": "Which mode does open(path) use when you don't give one?",
+          "options": [
+            "\"r\"",
+            "\"w\"",
+            "\"a\"",
+            "\"rw\""
+          ],
+          "answer": "\"r\"",
+          "explanation": "The default is \"r\": read text."
+        },
+        {
+          "question": "In for line in f:, what does each line except possibly the last end with?",
+          "options": [
+            "A space",
+            "\"\\n\"",
+            "Nothing",
+            "A comma"
+          ],
+          "answer": "\"\\n\"",
+          "explanation": "Each line keeps its line break. line.rstrip() removes it."
+        }
+      ]
     },
     {
-      "type": "identification",
-      "question": "Which built-in type represents an ordered, mutable sequence of items[cite: 1, 7]?",
-      "options": [],
-      "answer": "list",
-      "explanation": "Lists are ordered collections in Python that can be modified (mutable) after creation."
+      "id": "comprehensions",
+      "name": "Comprehensions and generators",
+      "questions": [
+        {
+          "question": "What does this print?",
+          "code": "print([n * 2 for n in range(3)])",
+          "options": [
+            "[0, 2, 4]",
+            "[2, 4, 6]",
+            "[0, 1, 2]",
+            "[0, 2, 4, 6]"
+          ],
+          "answer": "[0, 2, 4]",
+          "explanation": "The comprehension doubles each number from range(3)."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print([n for n in range(6) if n % 2 == 0])",
+          "options": [
+            "[0, 2, 4]",
+            "[2, 4, 6]",
+            "[1, 3, 5]",
+            "[0, 2, 4, 6]"
+          ],
+          "answer": "[0, 2, 4]",
+          "explanation": "if keeps only the numbers that pass the test."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print({n: n * n for n in range(3)})",
+          "options": [
+            "{0: 0, 1: 1, 2: 4}",
+            "[0, 1, 4]",
+            "{0, 1, 4}",
+            "{1: 1, 2: 4}"
+          ],
+          "answer": "{0: 0, 1: 1, 2: 4}",
+          "explanation": "A dictionary comprehension builds key: value pairs."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print({len(w) for w in [\"hi\", \"yo\", \"hey\"]})",
+          "options": [
+            "{2, 3}",
+            "[2, 2, 3]",
+            "{2, 2, 3}",
+            "3"
+          ],
+          "answer": "{2, 3}",
+          "explanation": "A set comprehension keeps each length once."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print(sum(n for n in range(4)))",
+          "options": [
+            "6",
+            "10",
+            "4",
+            "An error"
+          ],
+          "answer": "6",
+          "explanation": "sum() adds 0 + 1 + 2 + 3 from the generator."
+        },
+        {
+          "question": "What does this print?",
+          "code": "g = (n for n in range(3))\nprint(type(g).__name__)",
+          "options": [
+            "list",
+            "generator",
+            "tuple",
+            "range"
+          ],
+          "answer": "generator",
+          "explanation": "Parentheses make a generator, which produces values one at a time instead of building a list."
+        },
+        {
+          "question": "Which keyword turns a function into a generator?",
+          "answer": "yield",
+          "explanation": "yield hands back one value and pauses the function until the next value is asked for."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print([c.upper() for c in \"ab\"])",
+          "options": [
+            "['A', 'B']",
+            "AB",
+            "['a', 'b']",
+            "An error"
+          ],
+          "answer": "['A', 'B']",
+          "explanation": "The comprehension runs upper() on each character."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print([x for x in [1, 2, 3] if x > 5])",
+          "options": [
+            "[]",
+            "None",
+            "[1, 2, 3]",
+            "An error"
+          ],
+          "answer": "[]",
+          "explanation": "No item passes the test, so the list is empty."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print([(x, y) for x in range(2) for y in range(2)])",
+          "options": [
+            "[(0, 0), (0, 1), (1, 0), (1, 1)]",
+            "[(0, 0), (1, 1)]",
+            "[0, 1, 0, 1]",
+            "[(0, 1), (1, 0)]"
+          ],
+          "answer": "[(0, 0), (0, 1), (1, 0), (1, 1)]",
+          "explanation": "Two for parts work like nested loops: the second one runs fully for each value of the first."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print(any(n > 2 for n in [1, 2, 3]))",
+          "options": [
+            "True",
+            "False",
+            "3",
+            "An error"
+          ],
+          "answer": "True",
+          "explanation": "any() is True when at least one value passes, and 3 > 2."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print([\"even\" if n % 2 == 0 else \"odd\" for n in range(3)])",
+          "options": [
+            "['even', 'odd', 'even']",
+            "['odd', 'even', 'odd']",
+            "['even', 'even']",
+            "An error"
+          ],
+          "answer": "['even', 'odd', 'even']",
+          "explanation": "x if condition else y inside a comprehension picks a value for every item."
+        }
+      ]
     },
     {
-      "type": "multiple_choice",
-      "question": "Which built-in function generates a sequence of numbers, commonly used in for loops[cite: 7]?",
-      "options": ["A) sequence()", "B) range()", "C) loop()", "D) iterate()"],
-      "answer": "B",
-      "explanation": "The range() function returns a sequence of numbers, typically used to iterate a specific number of times in a loop."
+      "id": "classes",
+      "name": "Classes and objects",
+      "questions": [
+        {
+          "question": "Which keyword defines a class?",
+          "answer": "class",
+          "explanation": "class Name: starts a class."
+        },
+        {
+          "question": "Which special method sets up a new object when it is created?",
+          "answer": "__init__",
+          "accept": [
+            "__init__()",
+            "init"
+          ],
+          "explanation": "__init__(self, ...) runs right after the object is made, usually to set its attributes."
+        },
+        {
+          "question": "Inside a method, what is self?",
+          "options": [
+            "The class itself",
+            "The object the method was called on",
+            "A reserved keyword",
+            "The parent class"
+          ],
+          "answer": "The object the method was called on",
+          "explanation": "obj.method() passes obj in as self, so self.name means that object's name."
+        },
+        {
+          "question": "Which special method decides what print(obj) shows?",
+          "answer": "__str__",
+          "accept": [
+            "__str__()",
+            "str"
+          ],
+          "explanation": "__str__(self) returns the text that print() and str() display."
+        },
+        {
+          "question": "What does this print?",
+          "code": "class Dog:\n    def __init__(self, name):\n        self.name = name\n\nd = Dog(\"Rex\")\nprint(d.name)",
+          "options": [
+            "Rex",
+            "name",
+            "Dog",
+            "An error"
+          ],
+          "answer": "Rex",
+          "explanation": "__init__ saves the name on the object as self.name."
+        },
+        {
+          "question": "What does this print?",
+          "code": "class A:\n    def hi(self):\n        return \"A\"\n\nclass B(A):\n    pass\n\nprint(B().hi())",
+          "options": [
+            "A",
+            "B",
+            "None",
+            "An error"
+          ],
+          "answer": "A",
+          "explanation": "B inherits from A, so B objects get A's methods."
+        },
+        {
+          "question": "Which decorator lets you read a method like an attribute, as obj.area instead of obj.area()?",
+          "options": [
+            "@staticmethod",
+            "@property",
+            "@classmethod",
+            "@attribute"
+          ],
+          "answer": "@property",
+          "explanation": "@property runs the method when the attribute is read."
+        },
+        {
+          "question": "Which decorator makes a method receive the class (cls) instead of an object (self)?",
+          "options": [
+            "@staticmethod",
+            "@property",
+            "@classmethod",
+            "@cls"
+          ],
+          "answer": "@classmethod",
+          "explanation": "@classmethod methods get the class as their first argument, often used for other ways to create objects."
+        },
+        {
+          "question": "Which built-in function calls the parent class's version of a method, as in ___().__init__(name)?",
+          "answer": "super",
+          "accept": [
+            "super()"
+          ],
+          "explanation": "super() reaches the parent class from inside a child class."
+        },
+        {
+          "question": "What does this print?",
+          "code": "class C:\n    count = 0\n\na = C()\nb = C()\nC.count += 1\nprint(a.count, b.count)",
+          "options": [
+            "1 1",
+            "0 0",
+            "1 0",
+            "0 1"
+          ],
+          "answer": "1 1",
+          "explanation": "count belongs to the class and is shared, so both objects see the new value."
+        },
+        {
+          "question": "What does this print?",
+          "code": "print(isinstance(True, int))",
+          "options": [
+            "True",
+            "False",
+            "An error",
+            "None"
+          ],
+          "answer": "True",
+          "explanation": "bool is a subclass of int: True behaves like 1 and False like 0."
+        },
+        {
+          "question": "Which special method makes a + b work for objects of your own class?",
+          "answer": "__add__",
+          "accept": [
+            "__add__()"
+          ],
+          "explanation": "Python turns a + b into a.__add__(b)."
+        }
+      ]
     },
     {
-      "type": "identification",
-      "question": "Which loop control keyword immediately terminates loop execution entirely[cite: 7]?",
-      "options": [],
-      "answer": "break",
-      "explanation": "The 'break' statement exits out of the enclosing loop completely, skipping any remaining iterations."
-    },
-    {
-      "type": "multiple_choice",
-      "question": "Which data structure stores key-value pairs[cite: 7]?",
-      "options": ["A) list", "B) tuple", "C) dict", "D) set"],
-      "answer": "C",
-      "explanation": "Dictionaries (dict) store data in key-value pairs for fast lookups."
-    }
-  ],
-  "3": [
-    {
-      "type": "identification",
-      "question": "Which keyword begins a block of code meant to catch exceptions[cite: 1]?",
-      "options": [],
-      "answer": "except",
-      "explanation": "The 'except' block catches and handles exceptions raised inside a preceding 'try' block."
-    },
-    {
-      "type": "multiple_choice",
-      "question": "Which exception is raised when dividing a number by zero[cite: 1]?",
-      "options": ["A) TypeError", "B) ValueError", "C) ZeroDivisionError", "D) ArithmeticError"],
-      "answer": "C",
-      "explanation": "Dividing any number by zero triggers a ZeroDivisionError in Python."
-    },
-    {
-      "type": "identification",
-      "question": "Which keyword is used to manually raise an exception in Python[cite: 1]?",
-      "options": [],
-      "answer": "raise",
-      "explanation": "The 'raise' keyword allows programmers to force a specified exception to occur."
-    },
-    {
-      "type": "multiple_choice",
-      "question": "Which exception is raised when trying to access a dictionary key that does not exist[cite: 1]?",
-      "options": ["A) KeyError", "B) IndexError", "C) NameError", "D) LookupError"],
-      "answer": "A",
-      "explanation": "Accessing a missing key in a dictionary raises a KeyError."
-    },
-    {
-      "type": "identification",
-      "question": "What keyword defines a block that executes regardless of whether an exception occurred?",
-      "options": [],
-      "answer": "finally",
-      "explanation": "The 'finally' block always executes at the end of a try/except statement, useful for cleanup tasks."
-    }
-  ],
-  "4": [
-    {
-      "type": "multiple_choice",
-      "question": "Which standard library module provides command-line arguments via sys.argv[cite: 6]?",
-      "options": ["A) os", "B) sys", "C) random", "D) math"],
-      "answer": "B",
-      "explanation": "The 'sys' module includes sys.argv, which holds command-line arguments passed to a script[cite: 6]."
-    },
-    {
-      "type": "identification",
-      "question": "What is the name of Python's official third-party package repository[cite: 6]?",
-      "options": [],
-      "answer": "PyPI",
-      "explanation": "PyPI (Python Package Index) is the official repository where third-party Python packages are hosted[cite: 6]."
-    },
-    {
-      "type": "multiple_choice",
-      "question": "Which module contains functions for generating pseudo-random numbers[cite: 6]?",
-      "options": ["A) statistics", "B) random", "C) math", "D) sys"],
-      "answer": "B",
-      "explanation": "The 'random' module provides functions like random.choice() and random.randint()[cite: 6]."
-    },
-    {
-      "type": "identification",
-      "question": "What command-line package manager is standard for installing third-party libraries[cite: 6]?",
-      "options": [],
-      "answer": "pip",
-      "explanation": "'pip' is the standard package installer used to download packages from PyPI[cite: 6]."
-    },
-    {
-      "type": "multiple_choice",
-      "question": "Which popular third-party module is commonly used to query web APIs[cite: 6]?",
-      "options": ["A) urllib", "B) requests", "C) http", "D) json"],
-      "answer": "B",
-      "explanation": "The 'requests' package is the standard third-party library for making HTTP requests to web APIs[cite: 6]."
-    }
-  ],
-  "5": [
-    {
-      "type": "identification",
-      "question": "Which keyword is used inside pytest test functions to verify conditions[cite: 5]?",
-      "options": [],
-      "answer": "assert",
-      "explanation": "The 'assert' keyword evaluates boolean expressions in tests; if False, pytest flags a failure[cite: 5]."
-    },
-    {
-      "type": "multiple_choice",
-      "question": "What prefix must test files have for pytest to automatically detect them[cite: 5]?",
-      "options": ["A) check_", "B) test_", "C) eval_", "D) verify_"],
-      "answer": "B",
-      "explanation": "Pytest automatically discovers files and test functions starting with the 'test_' prefix[cite: 5]."
-    },
-    {
-      "type": "identification",
-      "question": "What specific exception is raised when an assert statement fails in Python[cite: 5]?",
-      "options": [],
-      "answer": "AssertionError",
-      "explanation": "A failed assert statement natively triggers an AssertionError[cite: 5]."
-    },
-    {
-      "type": "multiple_choice",
-      "question": "Which package manager command installs the testing framework[cite: 5]?",
-      "options": ["A) pip install pytest", "B) conda install pytest", "C) python test pytest", "D) get pytest"],
-      "answer": "A",
-      "explanation": "You install pytest in your terminal using 'pip install pytest'[cite: 5]."
-    },
-    {
-      "type": "identification",
-      "question": "What special file name is historically used to initialize Python package directories[cite: 5]?",
-      "options": [],
-      "answer": "__init__.py",
-      "explanation": "__init__.py marks a directory as a package container[cite: 5]."
-    }
-  ],
-  "6": [
-    {
-      "type": "multiple_choice",
-      "question": "Which built-in file open mode allows appending data without overwriting[cite: 4]?",
-      "options": ["A) 'r'", "B) 'w'", "C) 'a'", "D) 'b'"],
-      "answer": "C",
-      "explanation": "Mode 'a' (append) adds new data to the end of a file without destroying existing contents[cite: 4]."
-    },
-    {
-      "type": "identification",
-      "question": "Which standard Python module is used to parse and write CSV tables[cite: 4]?",
-      "options": [],
-      "answer": "csv",
-      "explanation": "The 'csv' module provides reader and writer objects to handle comma-separated value files[cite: 4]."
-    },
-    {
-      "type": "multiple_choice",
-      "question": "Which built-in function safely opens files and handles closing automatically using context managers[cite: 4]?",
-      "options": ["A) file()", "B) open()", "C) read()", "D) load()"],
-      "answer": "B",
-      "explanation": "The open() function combined with a 'with' statement safely manages file resources[cite: 4]."
-    },
-    {
-      "type": "identification",
-      "question": "Which keyword is used to establish a context manager block when opening files[cite: 4]?",
-      "options": [],
-      "answer": "with",
-      "explanation": "The 'with' statement handles cleanup and resource closing automatically[cite: 4]."
-    },
-    {
-      "type": "multiple_choice",
-      "question": "Which built-in function returns a sorted list from any iterable[cite: 4]?",
-      "options": ["A) order()", "B) arrange()", "C) sorted()", "D) sort()"],
-      "answer": "C",
-      "explanation": "The sorted() function returns a new sorted list from any iterable container[cite: 4]."
-    }
-  ],
-  "7": [
-    {
-      "type": "identification",
-      "question": "Which standard library module provides support for regular expressions[cite: 3]?",
-      "options": [],
-      "answer": "re",
-      "explanation": "The 're' module implements regular expression matching operations[cite: 3]."
-    },
-    {
-      "type": "multiple_choice",
-      "question": "What does the regular expression anchor symbol '^' signify[cite: 3]?",
-      "options": ["A) End of string", "B) Beginning of string", "C) Any character", "D) Zero or one repetition"],
-      "answer": "B",
-      "explanation": "The '^' anchor asserts that the match must start at the beginning of the string[cite: 3]."
-    },
-    {
-      "type": "identification",
-      "question": "Which regular expression shorthand character class matches any decimal digit[cite: 3]?",
-      "options": [],
-      "answer": "\\d",
-      "explanation": "\\d matches any single digit from 0 to 9[cite: 3]."
-    },
-    {
-      "type": "multiple_choice",
-      "question": "Which flag makes regular expression matching case-insensitive[cite: 2, 3]?",
-      "options": ["A) re.IGNORECASE", "B) re.LOWER", "C) re.CASELESS", "D) re.INSENSITIVE"],
-      "answer": "A",
-      "explanation": "re.IGNORECASE ensures that letters match regardless of their capitalization[cite: 2, 3]."
-    },
-    {
-      "type": "identification",
-      "question": "Which regex metacharacter matches 1 or more repetitions of the preceding character[cite: 3]?",
-      "options": [],
-      "answer": "+",
-      "explanation": "The '+' metacharacter requires one or more occurrences of the element before it[cite: 3]."
-    }
-  ],
-  "8": [
-    {
-      "type": "identification",
-      "question": "What special method initializes instance variables in a class object[cite: 1]?",
-      "options": [],
-      "answer": "__init__",
-      "explanation": "The __init__ method acts as the constructor method when instantiating objects[cite: 1]."
-    },
-    {
-      "type": "multiple_choice",
-      "question": "What decorator defines a getter property method within a class[cite: 1]?",
-      "options": ["A) @classmethod", "B) @property", "C) @staticmethod", "D) @getter"],
-      "answer": "B",
-      "explanation": "The @property decorator allows methods to be accessed like attributes while supporting getters[cite: 1]."
-    },
-    {
-      "type": "identification",
-      "question": "What keyword is used to declare a new user-defined class[cite: 1]?",
-      "options": [],
-      "answer": "class",
-      "explanation": "The 'class' keyword defines a blueprint for creating objects[cite: 1]."
-    },
-    {
-      "type": "multiple_choice",
-      "question": "What decorator defines a class method bound to the class rather than its instance[cite: 1]?",
-      "options": ["A) @classmethod", "B) @property", "C) @staticmethod", "D) @bound"],
-      "answer": "A",
-      "explanation": "@classmethod receives the class as the implicit first argument instead of an instance[cite: 1]."
-    },
-    {
-      "type": "identification",
-      "question": "What special method controls the string representation of an object when printed[cite: 1]?",
-      "options": [],
-      "answer": "__str__",
-      "explanation": "The __str__ method returns a readable string representation when print() is called on an object[cite: 1]."
+      "id": "regex",
+      "name": "Regular expressions",
+      "questions": [
+        {
+          "question": "Which standard library module works with regular expressions?",
+          "answer": "re",
+          "explanation": "import re gives you re.search, re.match, re.findall, re.sub and more."
+        },
+        {
+          "question": "What does \\d match?",
+          "options": [
+            "Any letter",
+            "One digit from 0 to 9",
+            "A decimal point",
+            "Any whitespace"
+          ],
+          "answer": "One digit from 0 to 9",
+          "explanation": "\\d is a digit, \\w is a letter, digit or underscore, and \\s is whitespace."
+        },
+        {
+          "question": "What does ^ mean at the start of a pattern?",
+          "options": [
+            "Not",
+            "The start of the text",
+            "The end of the text",
+            "Any character"
+          ],
+          "answer": "The start of the text",
+          "explanation": "^ anchors the match to the start; $ anchors it to the end."
+        },
+        {
+          "question": "What does + mean after a character in a pattern?",
+          "options": [
+            "Zero or more of it",
+            "One or more of it",
+            "Exactly one of it",
+            "Zero or one of it"
+          ],
+          "answer": "One or more of it",
+          "explanation": "+ is one or more, * is zero or more, and ? is zero or one."
+        },
+        {
+          "question": "What does ? mean after a character in a pattern?",
+          "options": [
+            "Zero or one of it",
+            "One or more of it",
+            "Any character",
+            "The end of the text"
+          ],
+          "answer": "Zero or one of it",
+          "explanation": "colou?r matches both color and colour."
+        },
+        {
+          "question": "What does this print?",
+          "code": "import re\nprint(re.findall(r\"\\d+\", \"a1b22c333\"))",
+          "options": [
+            "['1', '22', '333']",
+            "['1', '2', '2', '3', '3', '3']",
+            "['122333']",
+            "[1, 22, 333]"
+          ],
+          "answer": "['1', '22', '333']",
+          "explanation": "findall() returns every match as a string. \\d+ grabs each run of digits."
+        },
+        {
+          "question": "What does this print?",
+          "code": "import re\nprint(bool(re.search(r\"^\\w+@\\w+\\.com$\", \"ana@mail.com\")))",
+          "options": [
+            "True",
+            "False",
+            "None",
+            "An error"
+          ],
+          "answer": "True",
+          "explanation": "The whole text is letters, @, letters, .com, from start (^) to end ($)."
+        },
+        {
+          "question": "Which flag makes a pattern ignore upper and lower case?",
+          "options": [
+            "re.IGNORECASE",
+            "re.MULTILINE",
+            "re.DOTALL",
+            "re.NOCASE"
+          ],
+          "answer": "re.IGNORECASE",
+          "explanation": "re.search(pattern, text, re.IGNORECASE) matches \"Ana\" and \"ana\" alike."
+        },
+        {
+          "question": "Why are patterns usually written as raw strings, like r\"\\d+\"?",
+          "options": [
+            "They run faster",
+            "So backslashes are kept exactly as typed",
+            "Python requires it",
+            "To ignore case"
+          ],
+          "answer": "So backslashes are kept exactly as typed",
+          "explanation": "In a normal string Python reads some backslashes itself, such as \\n. A raw string passes them to re unchanged."
+        },
+        {
+          "question": "What does this print?",
+          "code": "import re\nm = re.search(r\"(\\d+)-(\\d+)\", \"call 555-1234\")\nprint(m.group(2))",
+          "options": [
+            "555",
+            "1234",
+            "555-1234",
+            "call"
+          ],
+          "answer": "1234",
+          "explanation": "Each pair of parentheses is a group. group(2) is the second one."
+        },
+        {
+          "question": "What does this print?",
+          "code": "import re\nprint(re.sub(r\"\\s+\", \" \", \"a   b  c\"))",
+          "options": [
+            "a b c",
+            "a   b  c",
+            "abc",
+            "a_b_c"
+          ],
+          "answer": "a b c",
+          "explanation": "sub() replaces every run of whitespace (\\s+) with one space."
+        },
+        {
+          "question": "What is the difference between re.match() and re.search()?",
+          "options": [
+            "There is none",
+            "match() checks only the start of the text; search() looks anywhere",
+            "match() returns a list; search() returns text",
+            "search() ignores case"
+          ],
+          "answer": "match() checks only the start of the text; search() looks anywhere",
+          "explanation": "re.match(r\"\\d\", \"a1\") finds nothing, but re.search(r\"\\d\", \"a1\") finds the 1."
+        }
+      ]
     }
   ]
 }
